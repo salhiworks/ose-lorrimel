@@ -64,7 +64,7 @@ export function Header({ onBasket }: { onBasket: () => void }) {
   return <>
     <a className="skip" href="#main">Skip to the page</a>
     <header className="top" {...sectionProps('header')}>
-      <Link href="/" className="wm" aria-label={`${info.storeName}, home`}>{info.storeName}</Link>
+      <Link href="/" className={`wm${info.storeName.length > 14 ? ' long' : ''}`} aria-label={`${info.storeName}, home`}>{info.storeName}</Link>
       <nav aria-label="Main">{items}</nav>
       {mode === 'demo' ? <a className="owner" href="/admin/">Demo: owner's side</a> : null}
       <button type="button" className="m" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>Menu</button>
@@ -82,7 +82,7 @@ export function Footer() {
   const { info, mode, collections } = useStore(), { line } = useSection<{ line?: string }>('footer'), say = useSection<Promises>('promises');
   return <footer className="foot" {...sectionProps('footer')}>
     <dl>{([['Delivery', say.delivery, '/delivery'], ['Returns', say.returns, '/returns'], ['Leather', say.care, '/care']] as const).map(([k, v, to]) => v ? <div key={k}><dt><Link href={to}>{k}</Link></dt><dd>{v}</dd></div> : null)}</dl>
-    <div className="f"><p className="wm">{info.storeName}<span>{line}</span></p>
+    <div className="f"><p className={`wm${/\S{13,}/.test(info.storeName) ? ' long-word' : ''}`}>{info.storeName}<span>{line}</span></p>
       <nav aria-label="Shop">{collections.slice(0, 6).map((c) => <Link key={c.slug} href={`/collections/${c.slug}`}>{c.title}</Link>)}</nav>
       <nav aria-label="Help"><Link href="/about">About</Link><Link href="/care">Leather care</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></nav>
       <address>{info.contactEmail ? <a href={`mailto:${info.contactEmail}`}>{info.contactEmail}</a> : null}{info.contactPhone ? <a href={`tel:${info.contactPhone}`}>{info.contactPhone}</a> : null}{info.pickup?.address ? <span>{info.pickup.address}</span> : null}</address></div>

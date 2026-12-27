@@ -467,3 +467,14 @@ main:has(>.till),main:has(>.wait){min-height:100svh}
 .panel{max-width:1100px;gap:28px}.about-it{font-size:26px}}
 @media(max-width:480px){.pair{grid-template-columns:1fr}.foot .f{grid-template-columns:1fr 1fr}.sub .dots{display:none!important}.cards:not(.four) .card:first-child:nth-last-child(odd) .dots{display:flex!important}}
 @media(prefers-reduced-motion:reduce){.store *{transition:none!important;animation:none!important}}
+
+/* A long name is set smaller and wraps between its words, so it is never cut and the buttons keep their place. Shorter names look the same as before. */
+@media(max-width:900px) {
+  .top .m,.top .to-basket { flex:none }
+  .top .wm.long { font-size:18px;line-height:1.05;overflow-wrap:break-word }
+}
+@media(max-width:359px) { .top .wm.long { font-size:16px } }
+
+/* One very long word: a little smaller, so it stays in one piece. */
+.foot .wm.long-word { font-size:min(13vw,56px) }
+@media(min-width:901px) { .foot .wm.long-word { font-size:clamp(50px,5.8vw,150px) } }
